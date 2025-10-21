@@ -16,4 +16,10 @@ interface UsuarioDao {
 
     @Query("SELECT * FROM usuarios")
     suspend fun obtenerUsuarios(): List<Usuario>?
+
+    @Query("SELECT * FROM usuarios WHERE boleta = :boleta")
+    suspend fun obtenerPorBoleta(boleta: String): Usuario? //Puedo contener valores nulos
+
+    @Query("SELECT * FROM usuarios WHERE nombre = :nombre")
+    suspend fun obtenerPorNombre(nombre: String): Usuario? //Puedo contener valores nulos
 }
